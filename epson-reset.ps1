@@ -601,6 +601,8 @@ function New-MainForm {
     $full.Add_Click({ Invoke-GuiAction -Body { Invoke-FullReset } })
     $restore.Add_Click({ Invoke-GuiAction -Body { Invoke-Restore } })
     $form.Add_Shown({
+        # При первом запуске Windows иногда открывает окно свёрнутым.
+        $script:Ui.Form.WindowState = 'Minimized'
         $script:Ui.Form.WindowState = 'Normal'
         $script:Ui.Form.Activate()
         $script:Ui.Ip.Select(0, 0)
